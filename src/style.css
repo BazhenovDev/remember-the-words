@@ -1,6 +1,24 @@
+@import "assets/styles/fonst.css";
+
 :root {
+  --color-btn: #008BFE;
+  --color-btn-hover: #006FCB;
+  --color-text-white: #FFFFFF;
+  --color-text-black: #000000;
+  --color-text-gray: #222222;
+  --color-bg-main: #F0F4F8;
+  --color-bg-label: #CCE8FF;
+  --color-accent: #008BFE;
+  --font: 'Roboto';
+}
+
+body {
+  background-color: var(--color-bg-main);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  display: grid;
+  place-items: center;
+  height: 100vh;
 }

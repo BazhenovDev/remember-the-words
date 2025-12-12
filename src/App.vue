@@ -1,14 +1,10 @@
 <script setup>
-
-import {ref} from "vue";
-const currentData = ref(new Date().toLocaleString("ru-RU"))
-
-
+import Button from "./components/Button/Button.vue";
 </script>
 
 <template>
 
-  <p>Текущая дата: {{currentData}}</p>
+  <Button>Начать игру</Button>
 
 </template>
 
