@@ -17,8 +17,7 @@
   border-radius: 100px;
   width: 335px;
   padding: 16px 10px;
-  color: var(--color-text);
-  font-weight: 400;
+  color: var(--color-white);
   font-size: 24px;
   line-height: 36px;
   text-align: center;

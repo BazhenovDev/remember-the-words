@@ -1,10 +1,10 @@
 <script setup>
-import Button from "./components/Button/Button.vue";
+import TheLayout from "./components/TheLayout/TheLayout.vue";
 </script>
 
 <template>
 
-  <Button>Начать игру</Button>
+  <TheLayout/>
 
 </template>
 

@@ -1,10 +1,16 @@
-@import "assets/styles/fonst.css";
+@import "assets/styles/fonts.css";
+
+* {
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
 
 :root {
   --color-btn: #008BFE;
   --color-btn-hover: #006FCB;
-  --color-text-white: #FFFFFF;
-  --color-text-black: #000000;
+  --color-white: #FFFFFF;
+  --color-black: #000000;
   --color-text-gray: #222222;
   --color-bg-main: #F0F4F8;
   --color-bg-label: #CCE8FF;
@@ -18,7 +24,11 @@ body {
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  display: grid;
-  place-items: center;
+  height: 100vh;
+}
+
+#app {
+  display: flex;
+  flex-direction: column;
   height: 100vh;
 }
