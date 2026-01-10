@@ -7,7 +7,7 @@ import Score from "../Score/Score.vue";
 
   <p class="header-title">Запомни слово</p>
 
-  <Score :score="10"></Score>
+  <Score/>
 </header>
 </template>
 

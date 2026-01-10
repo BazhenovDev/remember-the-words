@@ -1,9 +1,8 @@
 <script setup>
 import HearthIcon from "../Icons/HearthIcon.vue";
+import {ref} from "vue";
 
-const {score} = defineProps({
-  score: Number,
-})
+const score = ref(100);
 
 </script>
 
