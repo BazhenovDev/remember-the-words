@@ -1,26 +1,25 @@
 <script setup>
-import {ref} from "vue";
 import ConfirmIcon from "../Icons/ConfirmIcon.vue";
 import CancelIcon from "../Icons/CancelIcon.vue";
 
-const card = ref({
-  id: '01',
-  word: 'unadmitted',
-  translation: 'караван верблюдов',
-  state: 'opened',
-  status: 'pending',
-})
+const {card} = defineProps({
+  card: {
+    type: Object,
+    required: true,
+  }
+});
+const emit = defineEmits(['rotate', 'confirm', 'cancel']);
 
-function rotateCard(value) {
-  card.value.state = value;
+function toggle() {
+  emit('rotate', {...card, state: card.state === 'closed' ? 'opened' : 'closed'});
 }
 
 function confirm() {
-  card.value.status = 'success'
+  emit('confirm', {...card , status: 'success'});
 }
 
 function cancel() {
-  card.value.status = 'fail'
+  emit('cancel', {...card, status: 'fail'});
 }
 
 </script>
@@ -30,9 +29,9 @@ function cancel() {
     <div class="card-flipper" :class="{back: card.state === 'closed'}">
       <div class="card card-front">
         <div class="card-body">
-          <span class="card-number">{{card.id}}</span>
-          <p class="card-text">{{card.word}}</p>
-          <button class="card-button" @click="rotateCard('closed')">
+          <span class="card-number">{{ card.id }}</span>
+          <p class="card-text">{{ card.word }}</p>
+          <button class="card-button" @click="toggle">
             ПЕРЕВЕНУТЬ
           </button>
         </div>
@@ -40,11 +39,11 @@ function cancel() {
       <div class="card card-back">
         <div class="card-body">
           <span class="card-icon" v-if="card.status !== 'pending'">
-            <CancelIcon v-if="card.status === 'fail'" size="39" />
-            <ConfirmIcon v-if="card.status === 'success'" size="39" />
+            <CancelIcon v-if="card.status === 'fail'" size="39"/>
+            <ConfirmIcon v-if="card.status === 'success'" size="39"/>
           </span>
-          <span class="card-number">{{card.id}}</span>
-          <p class="card-text">{{card.translation}}</p>
+          <span class="card-number">{{ card.id }}</span>
+          <p class="card-text">{{ card.translation }}</p>
           <div class="card-actions" v-if="card.status === 'pending'">
             <button class="card-action" @click.stop="cancel">
               <CancelIcon :size="20"></CancelIcon>
@@ -54,7 +53,7 @@ function cancel() {
             </button>
           </div>
 
-          <button class="card-button" v-else @click="rotateCard('opened')">
+          <button class="card-button" v-else @click="toggle">
             ЗАВЕРШЕНО
           </button>
         </div>
