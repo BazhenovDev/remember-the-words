@@ -2,37 +2,27 @@
 import TheHeader from "../TheHeader/TheHeader.vue";
 import Button from "../Button/Button.vue";
 import Card from "../Card/Card.vue";
-import {ref} from "vue";
+import {onMounted, ref} from "vue";
+import HttpService from "../../services/http.service.js";
 
-const cards = ref([
-  {
-    id: '01',
-    word: 'unadmitted',
-    translation: 'караван верблюдов',
-    state: 'opened',
-    status: 'pending',
-  },
-  {
-    id: '02',
-    word: 'winter',
-    translation: 'зима',
-    state: 'closed',
-    status: 'success',
-  },
-  {
-    id: '03',
-    word: 'qwerty',
-    translation: 'кракозябра',
-    state: 'closed',
-    status: 'pending',
-  }, {
-    id: '04',
-    word: 'work',
-    translation: 'отдых',
-    state: 'closed',
-    status: 'fail',
+const http = new HttpService();
+const cards = ref([]);
+
+onMounted(async () => {
+  try {
+    const data = await http.getWords();
+    cards.value = data.map((item, index) => {
+      return {
+        id: index + 1 < 10 ? `0${index + 1}` : `${index + 1}`,
+        state: 'opened',
+        status: 'pending',
+        ...item,
+      }
+    })
+  } catch (e) {
+    console.log(e.message);
   }
-])
+})
 
 function updateCard(payload) {
   if (!payload.id) return;

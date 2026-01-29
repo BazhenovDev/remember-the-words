@@ -108,6 +108,11 @@ function cancel() {
   height: 100%;
   display: grid;
   place-items: center;
+  padding: 10px;
+}
+
+.card-text {
+  text-align: center;
 }
 
 .card-number {
