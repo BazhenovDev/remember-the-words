@@ -1,8 +1,9 @@
 <script setup>
 import HearthIcon from "../Icons/HearthIcon.vue";
-import {ref} from "vue";
+import {inject, ref} from "vue";
+import {scoreKey} from "../../constants/constans.js";
 
-const score = ref(100);
+const score = inject(scoreKey);
 
 </script>
 
